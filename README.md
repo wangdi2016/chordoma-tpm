@@ -4,6 +4,20 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 **Use GRCh37 as the baseline.** The [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/pdf/#page=3) describe kallisto quantification against GRCh37.p13 cDNA. The GRCh38 calculation tests how the gene annotation and scaling affect the estimates. It does not realign reads.
 
+## Interactive plot and reports
+
+Download the [interactive GRCh37 and GRCh38 comparison](report/public_tpm_comparison.html) and open the saved HTML file in a browser. It works offline and starts with **ITM2B** selected. Search by gene symbol or Ensembl ID, choose a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling.
+
+| Report | PowerPoint | Word |
+| --- | --- | --- |
+| GRCh37 versus GRCh38, including the ITM2B example on slide 3 | [Slides](report/public_tpm_comparison.pptx) | [Report](report/public_tpm_comparison.docx) |
+| GRCh37 conversion | [Slides](report/public_gene_tpm.pptx) | [Report](report/public_gene_tpm.docx) |
+| GRCh38 conversion | [Slides](report/public_gene_tpm_GRCh38.pptx) | [Report](report/public_gene_tpm_GRCh38.docx) |
+
+Clone the repository or extract the full repository ZIP to keep the Word reports’ links to the data working. The comparison report links to [results by gene](results/public_tpm_comparison/per_gene.tsv), [results by tumor](results/public_tpm_comparison/per_sample.tsv) and [genes with at least a twofold difference](results/public_tpm_comparison/twofold_genes.tsv).
+
+The [public input manifest](scripts/public_inputs.json) lists the reference files and checksums cited in the slide notes. The [independent checks](#tests-and-independent-checks) regenerate the supporting R tables.
+
 ## Study paper
 
 [Read the published PDF](papers/Baluszek_et_al_2023.pdf) (20 pages, 43 MB) · [Publisher](https://doi.org/10.1186/s40478-023-01610-0) · [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/)
@@ -56,7 +70,7 @@ python -B scripts/compare_public_tpm.py
 python -B scripts/build_tpm_comparison_view.py
 ```
 
-Open `report/public_tpm_comparison.html` locally. The viewer starts with ITM2B and lets you search by symbol or Ensembl ID, select a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling. Each generated HTML file contains all paired TPM values.
+The viewer script rebuilds `report/public_tpm_comparison.html` with all paired TPM values embedded.
 
 The comparison writes paired values, per-gene and per-sample statistics, a table of at least twofold differences, and summary checksums to `results/public_tpm_comparison/`. The primary analysis uses the original scaling for each assembly. The sensitivity analysis rescales GRCh37 over the same 35,323 genes as GRCh38. Ratios use the untransformed arithmetic means, with no pseudocount. Genes with zero counts in every tumor have no defined ratio.
 
@@ -86,4 +100,4 @@ Rscript --vanilla scripts/check_comparison.R
 python -B scripts/validate_comparison.py
 ```
 
-Git tracks only the public data files listed above and their supporting checks. The full metadata, reference annotations, comparison outputs, reports and environments stay local.
+Git tracks the public dataset, selected comparison tables, reports and interactive plot listed above. The full source metadata, reference annotations, working files and software environments stay local.

@@ -7,3 +7,9 @@
 
 # Store the unmodified publication as binary.
 /papers/*.pdf binary
+
+# Keep the original Office files and the viewer with its embedded data intact.
+/report/*.docx binary
+/report/*.pptx binary
+/report/public_tpm_comparison.html binary
+/results/public_tpm_comparison/*.tsv -text

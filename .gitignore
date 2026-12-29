@@ -1,7 +1,7 @@
 # Keep local files out of version control except the public dataset listed below.
 /data/*
 /results/*
-/report/
+/report/*
 /env/
 /.venv/
 __pycache__/
@@ -42,3 +42,19 @@ __pycache__/
 !/results/public_tpm_GRCh3[78]/sample_qc.tsv
 !/results/public_tpm_GRCh3[78]/validation.json
 !/results/public_tpm_GRCh38/excluded_genes.tsv
+
+# The comparison report links to these public tables.
+!/results/public_tpm_comparison/
+/results/public_tpm_comparison/*
+!/results/public_tpm_comparison/per_gene.tsv
+!/results/public_tpm_comparison/per_sample.tsv
+!/results/public_tpm_comparison/twofold_genes.tsv
+
+# Track only the public TPM reports and the self-contained viewer.
+!/report/public_gene_tpm.docx
+!/report/public_gene_tpm.pptx
+!/report/public_gene_tpm_GRCh38.docx
+!/report/public_gene_tpm_GRCh38.pptx
+!/report/public_tpm_comparison.docx
+!/report/public_tpm_comparison.pptx
+!/report/public_tpm_comparison.html
