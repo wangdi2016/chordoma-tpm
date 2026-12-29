@@ -1,6 +1,6 @@
-# Public downloads and all generated artifacts stay in the local checkout.
-/data/
-/results/
+# Keep local files out of version control except the public dataset listed below.
+/data/*
+/results/*
 /report/
 /env/
 /.venv/
@@ -24,3 +24,20 @@ __pycache__/
 .DS_Store
 .Rhistory
 .RData
+
+# Only the published count table, its matched sample key and the tumor subset.
+!/data/count_table.csv
+!/data/count_table_chordoma_only.csv
+!/data/sample_metadata.tsv
+
+# Only the public TPM matrices and their supporting checks.
+!/results/public_tpm_GRCh37/
+!/results/public_tpm_GRCh38/
+/results/public_tpm_GRCh37/*
+/results/public_tpm_GRCh38/*
+!/results/public_tpm_GRCh37/chordoma32_GRCh37_estimated_tpm.tsv
+!/results/public_tpm_GRCh38/chordoma32_GRCh38_estimated_tpm.tsv
+!/results/public_tpm_GRCh3[78]/gene_lengths.tsv
+!/results/public_tpm_GRCh3[78]/sample_qc.tsv
+!/results/public_tpm_GRCh3[78]/validation.json
+!/results/public_tpm_GRCh38/excluded_genes.tsv

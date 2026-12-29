@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "matrix": "chordoma32_GRCh38_estimated_tpm.tsv",
+  "genes": 35323,
+  "samples": 32,
+  "selection": "Baluszek et al. samples with source == chordoma, in original order",
+  "reference": "Ensembl release 87, GRCh38.p7, full GTF including patches, haplotypes and scaffolds",
+  "length": "Fixed union of exons per gene, counting each exonic base once",
+  "method": "For each sample, divide counts by length in kb and scale the rates to sum to 1e6.",
+  "assumption": "Fractional values are treated as estimated counts without prior length scaling.",
+  "limitation": "Original export settings and sample-specific effective lengths are unavailable. TPM is approximate.",
+  "matched_genes": 35323,
+  "mapped_transcripts": 168253,
+  "length_bp_range": [
+    8,
+    118976
+  ],
+  "fractional_counts": 420574,
+  "zero_count_entries": 362069,
+  "all_zero_genes": 3010,
+  "max_absolute_tpm_sum_error": 1.1641532182693481e-10,
+  "input_genes": 39293,
+  "excluded_genes": 3970,
+  "excluded_genes_nonzero": 3461,
+  "retained_count_pct_range": [
+    97.61358466127294,
+    98.44777513410092
+  ],
+  "total_retained_count_pct": 98.01372600738698,
+  "matching": "Exact unversioned Ensembl gene IDs. No symbol substitutions or length imputation.",
+  "denominator": "All matched genes only. Genes without a GRCh38 exon match are listed separately.",
+  "interpretation": "Estimates from published gene counts with GRCh38 lengths. Reads were not reprocessed.",
+  "gtf_url": "https://ftp.ensembl.org/pub/release-87/gtf/homo_sapiens/Homo_sapiens.GRCh38.87.chr_patch_hapl_scaff.gtf.gz",
+  "input_sha256": {
+    "data/count_table.csv": "d5814d2ef2ab0ae3cf147c207aacab14a847e874758966c463e8caa9e589f453",
+    "data/spl_clust.csv": "4013e55227ae95157c2053fddd3cc55f3b5ecfc2a36dd1e4713549c7d014596f",
+    "data/public_tpm_GRCh38/ensembl87/Homo_sapiens.GRCh38.87.chr_patch_hapl_scaff.gtf.gz": "b8c1a080a2f9c4aaa363243c272f709ecadb4925a681d831aedb5a575d4b159c",
+    "data/count_table_chordoma_only.csv": "d7d55d483a697fcf0d4c74e885e488b9d82ae86c3a5cf218b759e8552bfdb3d9",
+    "scripts/public_inputs.json": "dfa62caa8512810421950386e0b393db97ae8e8d2998ed438857aa012821215a"
+  },
+  "output_sha256": {
+    "chordoma32_GRCh38_estimated_tpm.tsv": "91772fcaaff630d5b419a100fe3ecf681cc1219c108586a6535ab8c5abd20690",
+    "excluded_genes.tsv": "d80e13b94e2967a0a4166d748bf8cc3dfbc1f588db1c9e0615dd4351fa0bdf4a",
+    "gene_lengths.tsv": "1ee9bd6976fb03bece717c09f46851d91f39341fcbc254680a1568ae117e6655",
+    "sample_qc.tsv": "21f4fff16b9173ba5c1be32d1f43567e892b219197a5a5d7c9e394b7ba9b1b31"
+  }
+}

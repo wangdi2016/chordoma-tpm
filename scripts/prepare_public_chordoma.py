@@ -38,8 +38,8 @@ def prepare_file(relative, spec, source):
 def select_tumors():
     with META.open(newline="") as f:
         records = list(csv.DictReader(f))
-    sources = {r["sample"]: r["source"] for r in records}
-    if len(sources) != len(records):
+    metadata = {r["sample"]: r for r in records}
+    if len(metadata) != len(records):
         raise ValueError("Duplicate metadata sample")
     with tempfile.TemporaryDirectory(dir=COUNTS.parent) as folder:
         subset = Path(folder) / COUNTS.name
@@ -49,7 +49,8 @@ def select_tumors():
             header = next(reader)
             if header[0] != "gene" or len(set(header)) != len(header):
                 raise ValueError("Missing gene column or duplicate sample")
-            columns = [0] + [i for i, s in enumerate(header[1:], 1) if sources[s] == "chordoma"]
+            columns = [0] + [i for i, s in enumerate(header[1:], 1)
+                             if metadata[s]["source"] == "chordoma"]
             if len(columns) != 33:
                 raise ValueError("Expected 32 tumors")
             writer.writerow([header[i] for i in columns])
@@ -57,7 +58,16 @@ def select_tumors():
                 if len(row) != len(header):
                     raise ValueError(f"Unexpected column count at line {reader.line_num}")
                 writer.writerow([row[i] for i in columns])
+        # Export only the fields needed to describe the count-table columns.
+        key = Path(folder) / "sample_metadata.tsv"
+        with key.open("w", newline="") as dst:
+            writer = csv.writer(dst, delimiter="\t", lineterminator="\n")
+            writer.writerow(["sample", "source", "published_type", "used_for_tpm"])
+            for i, sample in enumerate(header[1:], 1):
+                record = metadata[sample]
+                writer.writerow([sample, record["source"], record["type"], i in columns])
         subset.replace(COUNTS)
+        key.replace(COUNTS.parent / key.name)
     samples, counts = read_counts()
     print(f"Verified {len(counts):,} genes and {len(samples)} tumors in source order.")
 

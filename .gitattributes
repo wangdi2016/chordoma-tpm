@@ -1,0 +1,6 @@
+# Preserve checksummed files byte for byte across operating systems.
+/data/*.csv -text
+/data/*.tsv -text
+/results/public_tpm_GRCh3[78]/*.tsv -text
+/results/public_tpm_GRCh3[78]/validation.json -text
+/scripts/public_inputs.json -text

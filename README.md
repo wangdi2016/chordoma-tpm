@@ -4,7 +4,23 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 **Use GRCh37 as the baseline.** The [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/pdf/#page=3) describe kallisto quantification against GRCh37.p13 cDNA. The GRCh38 calculation tests how the gene annotation and scaling affect the estimates. It does not realign reads.
 
-## Run both conversions
+## Public dataset
+
+These files are ready to use after cloning. The full count table includes 32 tumors and four nucleus pulposus controls. All three tumor matrices retain the original order of the 32 tumor columns.
+
+| File | Genes | Samples | Contents |
+| --- | ---: | ---: | --- |
+| [Published counts](data/count_table.csv) | 39,293 | 36 | Unchanged Baluszek et al. table, including controls |
+| [Sample key](data/sample_metadata.tsv) | — | 36 | Tissue source, published subtype and TPM inclusion in count-column order |
+| [Tumor counts](data/count_table_chordoma_only.csv) | 39,293 | 32 | Original fractional counts for the tumors |
+| [GRCh37.p13 estimated TPM](results/public_tpm_GRCh37/chordoma32_GRCh37_estimated_tpm.tsv) | 39,293 | 32 | Baseline estimates |
+| [GRCh38.p7 estimated TPM](results/public_tpm_GRCh38/chordoma32_GRCh38_estimated_tpm.tsv) | 35,323 | 32 | Estimates for genes with matching exon lengths |
+
+The first column in each expression matrix contains Ensembl gene IDs. The [GRCh37](results/public_tpm_GRCh37/) and [GRCh38](results/public_tpm_GRCh38/) folders include gene lengths, per-sample quality checks and validation records with SHA-256 checksums. The [GRCh38 exclusion table](results/public_tpm_GRCh38/excluded_genes.tsv) lists the 3,970 genes without an exact match.
+
+The sample key uses only the columns needed to identify and group samples. It omits clinical fields, source file paths and one metadata row without a corresponding count column. The authors provide the [original metadata](https://github.com/SBaluszek/chordoma_RNA_met/blob/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/spl_clust.csv) alongside the [original counts](https://github.com/SBaluszek/chordoma_RNA_met/blob/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/count_table.csv). Please cite [Baluszek et al. (2023)](https://doi.org/10.1186/s40478-023-01610-0) when using the data.
+
+## Reproduce both conversions
 
 Use Python 3.11–3.13 from the repository root. The preparation and conversion scripts use only the standard library. The commands below work on macOS and Linux.
 
@@ -14,20 +30,13 @@ python3 -B scripts/convert_public_tpm.py
 python3 -B scripts/convert_public_tpm_grch38.py
 ```
 
-Preparation downloads the public count table, sample metadata, two GTF files and GRCh37 cDNA FASTA. It verifies [pinned SHA-256 checksums](scripts/public_inputs.json) before using them. It keeps the 32 columns labeled `source == chordoma` in the original order and preserves the fractional counts. It excludes four nucleus pulposus controls.
+Preparation verifies [pinned SHA-256 checksums](scripts/public_inputs.json) and downloads missing source files, including the full metadata, two GTF files and GRCh37 cDNA FASTA. It rebuilds the sample key and selects columns with `source == chordoma` for the tumor count table. Selection uses the tissue source even if the published subtype is missing.
 
 To work offline, put the inputs at the paths in the manifest or run `python3 -B scripts/prepare_public_chordoma.py --from-dir /path/to/project` with a directory containing that same `data/` structure. Existing files with unexpected checksums stop the run.
 
-| Reference | Genes | Output matrix |
-| --- | ---: | --- |
-| GRCh37.p13 | 39,293 | `results/public_tpm_GRCh37/chordoma32_GRCh37_estimated_tpm.tsv` |
-| GRCh38.p7 | 35,323 | `results/public_tpm_GRCh38/chordoma32_GRCh38_estimated_tpm.tsv` |
-
-Each tab-separated matrix has a `gene` column of Ensembl IDs and one TPM column per tumor. Each output folder also contains `gene_lengths.tsv`, `sample_qc.tsv` and `validation.json`. The GRCh38 folder lists 3,970 unmatched IDs in `excluded_genes.tsv`.
-
 ## Compare the assemblies
 
-NumPy and pandas are needed for the comparison. A virtual environment keeps them separate from other projects.
+Run the preparation step above to obtain the GRCh38 gene annotations before comparing the included matrices. NumPy and pandas are needed for the comparison. A virtual environment keeps them separate from other projects.
 
 ```sh
 python3 -m venv .venv
@@ -67,4 +76,4 @@ Rscript --vanilla scripts/check_comparison.R
 python -B scripts/validate_comparison.py
 ```
 
-Input files and generated outputs stay local. Git ignores `data/`, `results/`, `report/`, `env/` and the virtual environment.
+Git tracks only the public data files listed above and their supporting checks. The full metadata, reference annotations, comparison outputs, reports and environments stay local.

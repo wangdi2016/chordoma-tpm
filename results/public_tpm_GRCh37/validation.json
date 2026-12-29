@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "matrix": "chordoma32_GRCh37_estimated_tpm.tsv",
+  "genes": 39293,
+  "samples": 32,
+  "selection": "Baluszek et al. samples with source == chordoma, in original order",
+  "reference": "Ensembl GRCh37 release 87, complete GTF restricted to cDNA targets",
+  "length": "Fixed union of exons per gene, counting each exonic base once",
+  "method": "For each sample, divide counts by length in kb and scale the rates to sum to 1e6.",
+  "assumption": "Fractional values are treated as estimated counts without prior length scaling.",
+  "limitation": "Original export settings and sample-specific effective lengths are unavailable. TPM is approximate.",
+  "matched_genes": 39293,
+  "mapped_transcripts": 180253,
+  "length_bp_range": [
+    8,
+    118327
+  ],
+  "fractional_counts": 478036,
+  "zero_count_entries": 415920,
+  "all_zero_genes": 3519,
+  "max_absolute_tpm_sum_error": 1.1641532182693481e-10,
+  "input_sha256": {
+    "data/count_table.csv": "d5814d2ef2ab0ae3cf147c207aacab14a847e874758966c463e8caa9e589f453",
+    "data/spl_clust.csv": "4013e55227ae95157c2053fddd3cc55f3b5ecfc2a36dd1e4713549c7d014596f",
+    "data/rnaseq/reference_audit/Homo_sapiens.GRCh37.87.chr_patch_hapl_scaff.gtf.gz": "7b491f8abcfb621a4c63ffbe0029dd09c163ecc7881a6d96c03dca8dae392c24",
+    "data/rnaseq/reference_audit/Homo_sapiens.GRCh37.cdna.all.fa.gz": "524f9f29efc0e17c99531de9d63b0f8bbf09bb680eb45d072f49bede6897fa16",
+    "data/count_table_chordoma_only.csv": "d7d55d483a697fcf0d4c74e885e488b9d82ae86c3a5cf218b759e8552bfdb3d9",
+    "scripts/public_inputs.json": "dfa62caa8512810421950386e0b393db97ae8e8d2998ed438857aa012821215a"
+  },
+  "output_sha256": {
+    "chordoma32_GRCh37_estimated_tpm.tsv": "e295dde8ffa8829ce5689a63381ddbbc10aaae3cbbb605c144fa5472e814826b",
+    "gene_lengths.tsv": "efdfefe2df5d712e819cca42c7023d1b784b214e5fbc4eb7843d9c3a91eaec14",
+    "sample_qc.tsv": "ce082d180e0ab9974d1d359f00fa05a3e928be316914670fd2198b794a71abd9"
+  }
+}
