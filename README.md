@@ -6,9 +6,7 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 ## Interactive plot and reports
 
-**[Open the interactive GRCh37 and GRCh38 plot](https://wangdi2016.github.io/chordoma-tpm/)**
-
-The plot opens in your browser with **ITM2B** selected. Search by gene symbol or Ensembl ID, choose a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling. An [offline HTML copy](report/public_tpm_comparison.html) is also available.
+Download the [interactive GRCh37 and GRCh38 comparison](report/public_tpm_comparison.html) and open the saved HTML file in a browser. It works offline and starts with **ITM2B** selected. Search by gene symbol or Ensembl ID, choose a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling.
 
 | Report | PowerPoint | Word |
 | --- | --- | --- |
@@ -72,7 +70,7 @@ python -B scripts/compare_public_tpm.py
 python -B scripts/build_tpm_comparison_view.py
 ```
 
-The viewer script rebuilds `report/public_tpm_comparison.html` with all paired TPM values embedded. The [Pages workflow](.github/workflows/pages.yml) publishes that file as the site’s home page whenever it changes on `main`.
+The viewer script rebuilds `report/public_tpm_comparison.html` with all paired TPM values embedded.
 
 The comparison writes paired values, per-gene and per-sample statistics, a table of at least twofold differences, and summary checksums to `results/public_tpm_comparison/`. The primary analysis uses the original scaling for each assembly. The sensitivity analysis rescales GRCh37 over the same 35,323 genes as GRCh38. Ratios use the untransformed arithmetic means, with no pseudocount. Genes with zero counts in every tumor have no defined ratio.
 
