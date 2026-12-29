@@ -6,12 +6,14 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 ## Interactive plot and reports
 
-Download the [interactive GRCh37 and GRCh38 comparison](report/public_tpm_comparison.html) and open the saved HTML file in a browser. It works offline and starts with **ITM2B** selected. Search by gene symbol or Ensembl ID, choose a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling.
+**[Open the interactive GRCh37 and GRCh38 plot](https://wangdi2016.github.io/chordoma-tpm/)**
+
+The plot opens in your browser with **ITM2B** selected. Search by gene symbol or Ensembl ID, choose a tumor or the cohort mean, and switch between the original gene sets and shared-gene scaling. An [offline HTML copy](report/public_tpm_comparison.html) is also available.
 
 | Report | PowerPoint | Word |
 | --- | --- | --- |
 | GRCh37 versus GRCh38, including the ITM2B example on slide 3 | [Slides](report/public_tpm_comparison.pptx) | [Report](report/public_tpm_comparison.docx) |
-| GRCh37 conversion | [Slides](report/public_gene_tpm.pptx) | [Report](report/public_gene_tpm.docx) |
+| GRCh37 conversion | [Slides](report/public_gene_tpm_GRCh37.pptx) | [Report](report/public_gene_tpm_GRCh37.docx) |
 | GRCh38 conversion | [Slides](report/public_gene_tpm_GRCh38.pptx) | [Report](report/public_gene_tpm_GRCh38.docx) |
 
 Clone the repository or extract the full repository ZIP to keep the Word reports’ links to the data working. The comparison report links to [results by gene](results/public_tpm_comparison/per_gene.tsv), [results by tumor](results/public_tpm_comparison/per_sample.tsv) and [genes with at least a twofold difference](results/public_tpm_comparison/twofold_genes.tsv).
@@ -70,7 +72,7 @@ python -B scripts/compare_public_tpm.py
 python -B scripts/build_tpm_comparison_view.py
 ```
 
-The viewer script rebuilds `report/public_tpm_comparison.html` with all paired TPM values embedded.
+The viewer script rebuilds `report/public_tpm_comparison.html` with all paired TPM values embedded. The [Pages workflow](.github/workflows/pages.yml) publishes that file as the site’s home page whenever it changes on `main`.
 
 The comparison writes paired values, per-gene and per-sample statistics, a table of at least twofold differences, and summary checksums to `results/public_tpm_comparison/`. The primary analysis uses the original scaling for each assembly. The sensitivity analysis rescales GRCh37 over the same 35,323 genes as GRCh38. Ratios use the untransformed arithmetic means, with no pseudocount. Genes with zero counts in every tumor have no defined ratio.
 

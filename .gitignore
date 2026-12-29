@@ -51,8 +51,8 @@ __pycache__/
 !/results/public_tpm_comparison/twofold_genes.tsv
 
 # Track only the public TPM reports and the self-contained viewer.
-!/report/public_gene_tpm.docx
-!/report/public_gene_tpm.pptx
+!/report/public_gene_tpm_GRCh37.docx
+!/report/public_gene_tpm_GRCh37.pptx
 !/report/public_gene_tpm_GRCh38.docx
 !/report/public_gene_tpm_GRCh38.pptx
 !/report/public_tpm_comparison.docx
