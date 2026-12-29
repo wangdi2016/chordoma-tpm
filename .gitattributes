@@ -4,3 +4,6 @@
 /results/public_tpm_GRCh3[78]/*.tsv -text
 /results/public_tpm_GRCh3[78]/validation.json -text
 /scripts/public_inputs.json -text
+
+# Store the unmodified publication as binary.
+/papers/*.pdf binary

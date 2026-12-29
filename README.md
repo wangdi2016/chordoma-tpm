@@ -4,6 +4,14 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 **Use GRCh37 as the baseline.** The [study methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/pdf/#page=3) describe kallisto quantification against GRCh37.p13 cDNA. The GRCh38 calculation tests how the gene annotation and scaling affect the estimates. It does not realign reads.
 
+## Study paper
+
+[Read the published PDF](papers/Baluszek_et_al_2023.pdf) (20 pages, 43 MB) · [Publisher](https://doi.org/10.1186/s40478-023-01610-0) · [PubMed Central](https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/)
+
+Szymon Baluszek, Paulina Kober, Natalia Rusetska, Michał Wągrodzki, Tomasz Mandat, Jacek Kunicki and Mateusz Bujko. *DNA methylation, combined with RNA sequencing, provide novel insight into molecular classification of chordomas and their microenvironment*. Acta Neuropathologica Communications **11**, 113 (2023). DOI [10.1186/s40478-023-01610-0](https://doi.org/10.1186/s40478-023-01610-0).
+
+© The Author(s) 2023. This repository includes the [original PDF from PubMed Central](https://pmc-oa-opendata.s3.amazonaws.com/PMC10337070.1/PMC10337070.1.pdf) without changes under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/).
+
 ## Public dataset
 
 Baluszek et al. deposited the study’s DNA methylation array data in [NCBI GEO series GSE230168](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230168). Both TPM calculations use the [RNA-seq counts published on the authors’ GitHub](https://github.com/SBaluszek/chordoma_RNA_met/blob/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/count_table.csv).
