@@ -6,6 +6,8 @@ Estimate gene-level TPM for 32 chordoma tumors from the [Baluszek et al. public 
 
 ## Public dataset
 
+Baluszek et al. deposited the study’s DNA methylation array data in [NCBI GEO series GSE230168](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE230168). Both TPM calculations use the [RNA-seq counts published on the authors’ GitHub](https://github.com/SBaluszek/chordoma_RNA_met/blob/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/count_table.csv).
+
 These files are ready to use after cloning. The full count table includes 32 tumors and four nucleus pulposus controls. All three tumor matrices retain the original order of the 32 tumor columns.
 
 | File | Genes | Samples | Contents |
