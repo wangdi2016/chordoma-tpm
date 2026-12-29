@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GRCh37 and GRCh38 gene TPM in 32 chordoma tumors</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#163343;--muted:#506979;--border:#d4dfe4;--subtle:#f3f8f9;--up:#006f73;--down:#ad471d;--dot:#6d8297;--faint:#e3ecef}
+@media(prefers-color-scheme:dark){:root{--bg:#12212a;--ink:#f0f5f7;--muted:#b0c5cf;--border:#465c68;--subtle:#1a313c;--up:#5eded2;--down:#ffac80;--dot:#a3b9cc;--faint:#2a414e}}
+*{box-sizing:border-box}body{max-width:1150px;margin:auto;padding:32px 34px 28px;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p,ul{margin:0}h1{font-size:clamp(24px,3.3vw,35px);font-weight:650;line-height:1.18;letter-spacing:-.03em;margin-bottom:10px}
+h2{font-size:21px;line-height:1.25} a,button{color:var(--up)}.lede{max-width:80ch;color:var(--muted)}.kicker{font-weight:650;letter-spacing:.08em;color:var(--up);font-size:12px;text-transform:uppercase;margin-bottom:9px}
+header{padding-bottom:21px;border-bottom:1px solid var(--border)}label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:13px;font-weight:600}
+select,input,button{border-radius:6px;padding:9px 11px;background:var(--bg);font:inherit;border:1px solid var(--border);min-height:41px;max-width:100%}input,select{font-weight:400;font-size:15px;color:var(--ink)}button{cursor:pointer;font-weight:550}button:hover{background:var(--subtle)}
+.controls{display:flex;flex-wrap:wrap;align-items:end;gap:12px 20px;margin:20px 0 4px}.controls label{min-width:180px}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(305px,1fr);gap:28px;align-items:start}figure{margin:0;min-width:0}
+canvas{display:block;width:100%;aspect-ratio:1.08;cursor:crosshair}
+aside{border-left:1px solid var(--border);padding-left:26px;margin-top:16px}
+.summary{font-size:14px;margin:3px 0 8px}.legend{display:flex;flex-wrap:wrap;gap:6px 15px;margin-bottom:4px;font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}.note,.id,footer{color:var(--muted);font-size:13px}
+.id{margin:4px 0 14px}.legend span{white-space:nowrap}.searchline{display:flex;gap:6px}.searchline input{width:100%;min-width:0}
+.results button{border:none;padding:4px 6px;text-align:left;display:block;font-size:13px;min-height:32px;width:100%}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 23px}.examples button{font-size:13px;min-height:34px;padding:5px 9px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 0;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th{font-size:13px;font-weight:550;color:var(--muted)}th:first-child,td:first-child{text-align:left}
+.change{display:flex;justify-content:space-between;align-items:center;padding:13px 0;margin-bottom:6px;font-size:14px}
+.change b{font-size:22px;letter-spacing:-.02em}
+.detail{padding:13px 15px;background:var(--subtle);border-radius:8px;font-size:14px;line-height:1.6}
+footer{border-top:1px solid var(--border);margin-top:23px;padding-top:15px;max-width:100%}footer p+p{margin-top:8px}
+@media(max-width:790px){body{padding:22px 18px}.layout{display:flex;flex-direction:column;gap:10px}figure,aside{width:100%}aside{border-left:0;border-top:1px solid var(--border);padding:16px 0 0;margin-top:0}.controls label{flex:1;min-width:160px}.controls{gap:10px}input,select{font-size:16px}table{font-size:13px}.examples button{min-height:42px}}
+@media(max-width:400px){body{padding:18px 11px}.controls label{width:100%;flex:auto}th{font-size:12px}td{font-size:12px}}
+</style>
+<header>
+<div class="kicker">Baluszek cohort · 32 chordoma tumors</div>
+<h1>How gene lengths affect estimated TPM</h1>
+<p class="lede">Both versions use the same counts. The original study used GRCh37.p13. The second calculation uses GRCh38.p7 exon lengths for genes with matching Ensembl IDs.</p>
+</header>
+<div class="controls">
+<label>Expression values<select id="sample"><option value="-1">Mean of 32 tumors</option></select></label>
+<label>Genes used to scale TPM<select id="mode"><option value="0">Original gene sets</option><option value="1">Shared genes only</option></select></label>
+</div>
+<main class="layout">
+<figure>
+<canvas id="chart" role="img" aria-label="TPM on GRCh37 against TPM on GRCh38 for shared genes. The diagonal indicates equal values."></canvas>
+<figcaption>
+<div class="legend"><span class="up" id="higher"></span><span class="down" id="lower"></span><span>● Other positive genes</span></div>
+<p id="summary" class="summary" aria-live="polite"></p>
+<p class="note">Each point represents one gene. Both axes show TPM on a logarithmic scale using log(1 + TPM). The dashed line marks equal TPM. Genes at zero in both versions have no defined ratio.</p>
+</figcaption>
+</figure>
+<aside>
+<form id="find">
+<label for="query">Find a gene by symbol or Ensembl ID</label>
+<div class="searchline"><input type="search" autocomplete="off" id="query" placeholder="e.g. TBXT or ENSG00000164458"><button type="submit">Find</button></div>
+<div class="results" id="matches" aria-live="polite"></div>
+</form>
+<div class="examples" id="examples"></div>
+<div aria-live="polite">
+<h2 id="name"></h2><p class="id" id="identifier"></p>
+<table>
+<thead><tr><th>Measure</th><th>GRCh37</th><th>GRCh38</th></tr></thead>
+<tbody><tr><td id="unit">Mean TPM</td><td id="a"></td><td id="b"></td></tr>
+<tr><td>Length (bp)</td><td id="la"></td><td id="lb"></td></tr></tbody>
+</table>
+<div class="change"><span>GRCh38 / GRCh37</span><b id="ratio"></b></div>
+<div class="detail" id="detail"></div>
+</div>
+</aside>
+</main>
+<footer>
+<p id="basis"></p>
+<p>Both estimates use Ensembl release 87 and fixed exon lengths. The public counts are assumed to have no prior length adjustment. The comparison measures sensitivity to annotation and scaling. The reads were quantified once in the <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10337070/pdf/#page=3">original study</a>.</p>
+</footer>
+<script type="application/json" id="data"><!--COMPARISON_DATA--></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('data').textContent), rows=data.genes, canvas=el('chart'), ctx=canvas.getContext('2d');
+el('data').remove();
+const fmt=n=>n.toLocaleString('en-US'), prec=n=>n===0?'0':n<.001?n.toExponential(3):n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:n<1?5:2});
+const symbol=g=>g[0]==='ENSG00000164458'?'TBXT (T)':(g[1]||g[0]);
+let selected=rows.findIndex(g=>g[1]==='ITM2B'), view=[], positions=[], candidates=[], dim={};
+const paired=(g,s,m)=>s<0?[g[m?7:5],g[6]]:[g[8+2*s]*(m?data.scale[s]:1),g[9+2*s]];
+data.samples.forEach((name,i)=>el('sample').add(new Option(name,i)));
+function button(text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;return b}
+function pick(i){selected=i;el('matches').replaceChildren();el('query').value='';candidates=[];show();draw()}
+for(const gene of ['T','ITM2B','B2M','KRT19','ASAH1']){
+ const i=rows.findIndex(g=>g[1]===gene);if(i>=0)el('examples').appendChild(button(gene==='T'?'TBXT':gene,()=>pick(i)));
+}
+function search(){
+ const q=el('query').value.trim().toUpperCase(), box=el('matches');box.replaceChildren();candidates=[];
+ if(!q)return;
+ const exact=[],prefix=[];
+ for(let i=0;i<rows.length;i++){
+ const g=rows[i], s=g[1].toUpperCase(), key=g[0];
+ if(key===q||s===q||(q==='TBXT'&&g[0]==='ENSG00000164458'))exact.push(i);
+ else if(prefix.length<7&&(key.startsWith(q)||s.startsWith(q)))prefix.push(i);
+ }
+ candidates=exact.length?exact:prefix;
+ if(!candidates.length){box.textContent='No match among the shared genes.';return}
+ candidates.slice(0,7).forEach(i=>box.appendChild(button(symbol(rows[i])+'  ·  '+rows[i][0],()=>pick(i))));
+}
+el('query').oninput=search;el('find').onsubmit=e=>{e.preventDefault();search();if(candidates.length===1)pick(candidates[0])};
+function show(){
+ const g=rows[selected], [x,y]=view[selected],r=y/x;
+ el('name').textContent=symbol(g);el('identifier').textContent=g[0]+' · Positive in '+g[4]+' of 32 tumors';
+ el('a').textContent=prec(x);el('b').textContent=prec(y);el('la').textContent=fmt(g[2]);el('lb').textContent=fmt(g[3]);
+ el('ratio').textContent=x===0?'Undefined':r.toFixed(3)+'×';
+ el('ratio').className=r>=2?'up':r<=.5?'down':'';
+ const diff=100*(r-1),length=100*(g[3]/g[2]-1);
+ el('detail').textContent=x===0?'Both TPM estimates are zero for this selection.':('GRCh38 TPM is '+Math.abs(diff).toFixed(2)+'% '+(r>=1?'higher':'lower')+'. '+(length===0?'The exon length is unchanged. The difference comes from the sample scaling factors.':'The annotated length is '+Math.abs(length).toFixed(1)+'% '+(length>0?'longer':'shorter')+' in GRCh38. Scaling also affects the estimate.'));
+}
+function update(){
+ const s=+el('sample').value,m=+el('mode').value;
+ view=rows.map(g=>paired(g,s,m));
+ const pos=view.filter(v=>v[0]>0).length, up=view.filter(v=>v[0]>0&&v[1]>=2*v[0]).length,down=view.filter(v=>v[0]>0&&v[1]<=v[0]*.5).length;
+ el('unit').textContent=s===-1?'Mean TPM':'TPM';
+ el('higher').textContent='▲ '+fmt(up)+' at least double';el('lower').textContent='▼ '+fmt(down)+' at most half';
+ el('summary').textContent=fmt(up+down)+' of '+fmt(pos)+' positive genes differ by at least twofold. '+fmt(rows.length-pos)+' genes are zero in both versions.';
+ el('basis').textContent=m?'Both estimates sum to one million per tumor over the same 35,323 genes. GRCh37 was rescaled in each tumor before calculating means.':'The saved matrices use 39,293 genes for GRCh37 and 35,323 for GRCh38. This plot shows the 35,323 shared genes.';
+ show();draw();
+}
+function draw(){
+ const style=getComputedStyle(document.documentElement), c=n=>style.getPropertyValue('--'+n).trim();
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ const d=Math.max(1,window.devicePixelRatio||1);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ const left=w<430?41:56,top=39,right=w-24,bottom=h-49;
+ const max=view.some(v=>Math.max(...v)>100000)?1e6:1e5,scale=v=>Math.log1p(v)/Math.log1p(max);
+ const X=v=>left+scale(v)*(right-left),Y=v=>bottom-scale(v)*(bottom-top);
+ const line=(a,b,e,f,color)=>{ctx.strokeStyle=color;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(e,f);ctx.stroke()};
+ function text(t,x,y,align='left',color=c('muted'),font='12px system-ui'){ctx.fillStyle=color;ctx.font=font;ctx.textAlign=align;ctx.textBaseline='middle';ctx.fillText(t,x,y)}
+ const ticks=(w<430?[0,10,1000,100000]:[0,10,100,1000,10000,100000]);
+ if(max===1e6){if(w<430)ticks.pop();ticks.push(max)}
+ ticks.forEach(t=>{
+ const label=t===1e6?'1M':t>=1e3?t/1e3+'k':String(t);
+ line(X(t),top,X(t),bottom,c('faint'));line(left,Y(t),right,Y(t),c('faint'));
+ text(label,X(t),bottom+15,'center');text(label,left-8,Y(t),'right');
+ });
+ text('GRCh38 TPM',left,16,'left',c('ink'),'600 13px system-ui');
+ text('GRCh37 TPM',(left+right)/2,h-10,'center',c('ink'),'600 13px system-ui');
+ positions=view.map(([x,y])=>[X(x),Y(y),x===0?-2:y>=2*x?1:y<=x/2?-1:0]);
+ ctx.fillStyle=c('dot');ctx.globalAlpha=.25;
+ for(const [x,y,group] of positions)if(group===0)ctx.fillRect(x-1.1,y-1.1,2.2,2.2);
+ ctx.globalAlpha=.82;ctx.setLineDash([4,4]);line(left,bottom,right,top,c('ink'));ctx.setLineDash([]);
+ for(const group of [1,-1]){
+ ctx.fillStyle=c(group===1?'up':'down');ctx.beginPath();
+ for(const [x,y,k] of positions)if(k===group){ctx.moveTo(x,y-3.2*k);ctx.lineTo(x-2.9,y+2.3*k);ctx.lineTo(x+2.9,y+2.3*k);ctx.closePath()}
+ ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ const [x,y]=positions[selected];
+ ctx.beginPath();ctx.arc(x,y,5.4,0,2*Math.PI);ctx.fillStyle=c('bg');ctx.fill();ctx.strokeStyle=c('ink');ctx.lineWidth=2;ctx.stroke();ctx.lineWidth=1;
+ const label=symbol(rows[selected]),leftside=x>(left+right)/2;
+ ctx.font='600 13px system-ui';const width=ctx.measureText(label).width;
+ const xt=Math.max(2,Math.min(w-width-10,x+(leftside?-width-20:16))),yt=y<top+24?y+20:y-20;
+ line(x+(leftside?-4:4),y+(yt>y?4:-4),leftside?xt+width+3:xt-2,yt,c('ink'));
+ ctx.fillStyle=c('bg');ctx.fillRect(xt-2,yt-10,width+5,20);text(label,xt,yt,'left',c('ink'),'600 13px system-ui');
+}
+canvas.onclick=e=>{
+ const rect=canvas.getBoundingClientRect(),x=e.clientX-rect.left,y=e.clientY-rect.top;
+ let best=121,index=-1;positions.forEach(([a,b,k],i)=>{if(k===-2)return;const d=(x-a)**2+(y-b)**2;if(d<best){best=d;index=i}});
+ if(index>=0)pick(index);
+};
+el('sample').onchange=el('mode').onchange=update;
+update();new ResizeObserver(draw).observe(canvas);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+</script>
+</html>

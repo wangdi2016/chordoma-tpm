@@ -1,0 +1,22 @@
+{
+  "data/count_table.csv": {
+    "url": "https://raw.githubusercontent.com/SBaluszek/chordoma_RNA_met/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/count_table.csv",
+    "sha256": "d5814d2ef2ab0ae3cf147c207aacab14a847e874758966c463e8caa9e589f453"
+  },
+  "data/spl_clust.csv": {
+    "url": "https://raw.githubusercontent.com/SBaluszek/chordoma_RNA_met/0f8a42a9f0ceaad25acba344c5d5ffc9ba19ed1b/spl_clust.csv",
+    "sha256": "4013e55227ae95157c2053fddd3cc55f3b5ecfc2a36dd1e4713549c7d014596f"
+  },
+  "data/rnaseq/reference_audit/Homo_sapiens.GRCh37.87.chr_patch_hapl_scaff.gtf.gz": {
+    "url": "https://ftp.ensembl.org/pub/grch37/release-87/gtf/homo_sapiens/Homo_sapiens.GRCh37.87.chr_patch_hapl_scaff.gtf.gz",
+    "sha256": "7b491f8abcfb621a4c63ffbe0029dd09c163ecc7881a6d96c03dca8dae392c24"
+  },
+  "data/rnaseq/reference_audit/Homo_sapiens.GRCh37.cdna.all.fa.gz": {
+    "url": "https://ftp.ensembl.org/pub/grch37/release-87/fasta/homo_sapiens/cdna/Homo_sapiens.GRCh37.cdna.all.fa.gz",
+    "sha256": "524f9f29efc0e17c99531de9d63b0f8bbf09bb680eb45d072f49bede6897fa16"
+  },
+  "data/public_tpm_GRCh38/ensembl87/Homo_sapiens.GRCh38.87.chr_patch_hapl_scaff.gtf.gz": {
+    "url": "https://ftp.ensembl.org/pub/release-87/gtf/homo_sapiens/Homo_sapiens.GRCh38.87.chr_patch_hapl_scaff.gtf.gz",
+    "sha256": "b8c1a080a2f9c4aaa363243c272f709ecadb4925a681d831aedb5a575d4b159c"
+  }
+}

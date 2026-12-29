@@ -1,0 +1,26 @@
+# Public downloads and all generated artifacts stay in the local checkout.
+/data/
+/results/
+/report/
+/env/
+/.venv/
+__pycache__/
+*.py[cod]
+*.csv
+*.tsv
+*.gz
+*.fastq
+*.fq
+*.bam
+*.cram
+*.sam
+*.log
+*.docx
+*.pptx
+*.pdf
+*.png
+.env
+.env.*
+.DS_Store
+.Rhistory
+.RData
